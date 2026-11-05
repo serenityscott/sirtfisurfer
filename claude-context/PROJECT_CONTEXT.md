@@ -69,7 +69,11 @@ and Sirtfi status.
   and stopped with `kill`.
 - **Version control:** local git repo in the project folder (branch `main`, no remote
   yet), started 2026-11-05. `.gitignore` excludes `.DS_Store`, `__pycache__/` and
-  `metadata/` (downloaded data, re-created by Pull Metadata). Commit after each change.
+  `metadata/` (downloaded data, re-created by Pull Metadata). Commit after each change. Commit author is
+  `Sirtfi Surfer dev <kscottlewis@gmail.com>` (repo-local git config, same pattern as
+  the owner's other projects, e.g. "Gary and Cary dev"), so GitHub links commits to the
+  owner's account. Claude's commits end with `Co-Authored-By: Claude <model> <noreply@anthropic.com>`
+  and `Claude-Session: <chat link>` lines, which mark them as Claude's.
 - Claude's own sandbox cannot reach InCommon/eduGAIN (network allowlist), so Claude
   tests against a copy of the owner's downloaded metadata or a fake local server.
 
