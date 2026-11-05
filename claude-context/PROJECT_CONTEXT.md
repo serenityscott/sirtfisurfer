@@ -5,7 +5,7 @@
 > current state of the code. **Keep it up to date:** after any change to the design or
 > code, update the relevant sections and add a line to the Change log at the bottom.
 
-Last updated: 2026-11-04
+Last updated: 2026-11-05
 
 > **STATUS (2026-11-04, rolled back):** The browser-only (no-Python) version described in
 > parts of this file was **rolled back at the owner's request** after it failed on the
@@ -67,6 +67,9 @@ and Sirtfi status.
 - **Run:** `python3 sirtfi_surfer.py` from the project folder → opens
   `http://localhost:8000`. Stop with Ctrl+C. Can be backgrounded with `&` / `nohup`
   and stopped with `kill`.
+- **Version control:** local git repo in the project folder (branch `main`, no remote
+  yet), started 2026-11-05. `.gitignore` excludes `.DS_Store`, `__pycache__/` and
+  `metadata/` (downloaded data, re-created by Pull Metadata). Commit after each change.
 - Claude's own sandbox cannot reach InCommon/eduGAIN (network allowlist), so Claude
   tests against a copy of the owner's downloaded metadata or a fake local server.
 
@@ -318,6 +321,11 @@ identically.
 
 ## 9. Change log
 
+- **2026-11-05**
+  - Started a local git repo and committed the current Python-backed version
+    (plus `shelved/` and `claude-context/`). Hosting on AWS (OpenTofu, Lambda) is being
+    planned in a separate doc; undecided whether AWS runs the Python lookups or the
+    shelved browser-only version.
 - **2026-11-04**
   - **Auto-shutdown:** the server now stops itself when the page is closed (check-ins from a script at the end of `web/index.html`; `--stay` to keep it running). Same change made to the "standard web app project" template and the user's other projects (aquarium, gary).
   - Server now sends `Cache-Control: no-store` on everything (no more stale cached JS;
