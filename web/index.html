@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page scale properly on small screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sirtfi Surfer</title>
+  <!-- All the look-and-feel lives in style.css, served from the same folder -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <main class="content">
+      <h1 class="site-title">Sirtfi Surfer</h1>
+
+      <!-- Status panel: app.js fills this in from /api/pull_metadata -->
+      <section class="status" aria-live="polite">
+        <div class="status-text">
+          <div class="status-label">Local metadata</div>
+          <div id="metadata-status" class="status-value">Checking…</div>
+          <div id="metadata-detail" class="status-detail"></div>
+        </div>
+        <div class="status-action">
+          <button id="pull-metadata">Pull Metadata</button>
+        </div>
+
+        <!-- Progress bar: hidden until a pull is running; app.js sets the width -->
+        <div id="pull-progress" class="progress" hidden>
+          <div class="progress-track"><div id="pull-progress-bar" class="progress-bar"></div></div>
+          <div id="pull-progress-text" class="progress-text"></div>
+        </div>
+      </section>
+
+      <!-- Search: type a name or email, or paste an entity ID, then pick a button.
+           "Look up by name or email" does email searches for anything containing "@".
+           Enter picks for you: things that look like URLs/URNs go to entity lookup. -->
+      <section class="search">
+        <input id="search-input" type="search" placeholder="Organization name, contact email, or entity ID"
+               autocomplete="off" spellcheck="false" aria-label="Search text">
+        <div class="actions">
+          <button id="lookup-name">Look up by name or email</button>
+          <button id="lookup-entityid">Look up by entity id</button>
+        </div>
+      </section>
+
+      <!-- Results area: search.js builds search results, organization and entity views here -->
+      <section id="results" class="results" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- The page's behavior: talks to the server and updates the page -->
+  <script src="app.js"></script>     <!-- status panel + Pull Metadata -->
+  <script src="search.js"></script>  <!-- search box + results area -->
+  <script src="waves.js"></script>   <!-- ASCII ocean background -->
+  <script>
+    // Auto-shutdown: tells the local Python server this page is open, so the server
+    // can stop by itself once every tab showing it is closed. Does nothing anywhere
+    // else (opened as a file, or uploaded to a website such as itch.io).
+    (function () {
+      const START = "python3 sirtfi_surfer.py";   // how to start this project's server
+      if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+      const tab = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      let connected = false, banner = null;
+
+      function showStopped(stopped) {
+        if (stopped && !banner) {
+          banner = document.createElement("div");
+          banner.textContent = "The local server has stopped. To use this page again, run “" + START +
+                               "” in Terminal, then refresh.";
+          banner.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;" +
+            "padding:10px 16px;background:#3a0d0d;color:#ffb3b3;border-top:1px solid #8a3b3b;" +
+            "font:14px system-ui,-apple-system,sans-serif;text-align:center";
+          document.body.appendChild(banner);
+        } else if (!stopped && banner) {
+          banner.remove();
+          banner = null;
+        }
+      }
+
+      function checkIn() {
+        fetch("/__heartbeat?tab=" + tab, { method: "POST", cache: "no-store" })
+          .then((r) => {
+            if (r.status === 204) { connected = true; showStopped(false); }
+          })
+          .catch(() => { if (connected) showStopped(true); });
+      }
+
+      checkIn();
+      setInterval(checkIn, 15000);
+      addEventListener("pageshow", checkIn);                    // also when restored via Back
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) checkIn(); });
+      addEventListener("pagehide", () => navigator.sendBeacon("/__goodbye?tab=" + tab));
+    })();
+  </script>
+</body>
+</html>

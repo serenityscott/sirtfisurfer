@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Downloaded InCommon metadata and generated index (~25 MB, re-created by Pull Metadata)
+metadata/

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page scale properly on small screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sirtfi Surfer</title>
+  <!-- All the look-and-feel lives in style.css, served from the same folder -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <main class="content">
+      <h1 class="site-title">Sirtfi Surfer</h1>
+
+      <!-- Status panel: app.js fills this in -->
+      <section class="status" aria-live="polite">
+        <div class="status-text">
+          <div class="status-label">Local metadata</div>
+          <div id="metadata-status" class="status-value">Checking…</div>
+          <div id="metadata-detail" class="status-detail"></div>
+        </div>
+        <div class="status-action">
+          <button id="pull-metadata">Pull Metadata</button>
+        </div>
+
+        <!-- Progress bar: hidden until a pull is running; app.js sets the width -->
+        <div id="pull-progress" class="progress" hidden>
+          <div class="progress-track"><div id="pull-progress-bar" class="progress-bar"></div></div>
+          <div id="pull-progress-text" class="progress-text"></div>
+        </div>
+      </section>
+
+      <!-- Search: type a name or email, or paste an entity ID, then pick a button.
+           "Look up by name or email" does email searches for anything containing "@".
+           Enter picks for you: things that look like URLs/URNs go to entity lookup. -->
+      <section class="search">
+        <input id="search-input" type="search" placeholder="Organization name, contact email, or entity ID"
+               autocomplete="off" spellcheck="false" aria-label="Search text">
+        <div class="actions">
+          <button id="lookup-name">Look up by name or email</button>
+          <button id="lookup-entityid">Look up by entity id</button>
+        </div>
+      </section>
+
+      <!-- Results area: search.js builds search results, organization and entity views here -->
+      <section id="results" class="results" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- The page's behavior. Everything runs in the browser — no server needed,
+       so this page works when opened straight from a folder (double-click).
+       Plain <script> files (not modules) because browsers block modules on
+       pages opened from a file. Order matters: helpers first. -->
+  <script src="js/errors.js"></script>      <!-- shows unexpected errors on the page -->
+  <script src="js/federations.js"></script> <!-- federation names (generated from api/_federations.py) -->
+  <script src="js/text.js"></script>        <!-- text helpers for matching -->
+  <script src="js/metadata.js"></script>    <!-- download + parse InCommon metadata -->
+  <script src="js/store.js"></script>       <!-- save the index in this browser -->
+  <script src="js/lookups.js"></script>     <!-- name / email / organization / entity lookups -->
+  <script src="app.js"></script>            <!-- status panel + Pull Metadata -->
+  <script src="search.js"></script>         <!-- search box + results area -->
+  <script src="waves.js"></script>          <!-- ASCII ocean background -->
+</body>
+</html>
