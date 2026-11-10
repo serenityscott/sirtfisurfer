@@ -5,7 +5,7 @@
 > current state of the code. **Keep it up to date:** after any change to the design or
 > code, update the relevant sections and add a line to the Change log at the bottom.
 
-Last updated: 2026-11-05
+Last updated: 2026-11-10
 
 > **STATUS (2026-11-04, rolled back):** The browser-only (no-Python) version described in
 > parts of this file was **rolled back at the owner's request** after it failed on the
@@ -103,6 +103,7 @@ and Sirtfi status.
 ```
 sirtfi-surfer/
 ├── Sirtfi Surfer.html        Double-click launcher → forwards to web/index.html
+├── README.md                 Setup and run instructions for a new user (macOS, Python, certificates)
 ├── sirtfi_surfer.py          Optional Python server: serves web/; routes /api/<name> → api/<name>.py
 ├── api/                      Python versions (CLI + server routes); each defines handle(request)
 │   ├── pull_metadata.py      Download InCommon aggregate; status; progress (also CLI)
@@ -319,12 +320,16 @@ identically.
       browser (not a separate `standalone/` folder). Still to verify on the owner's Mac:
       **Safari** (and Firefox) with a double-clicked page — Safari may refuse IndexedDB for
       `file://` pages; the app then works but shows "not saved" and needs a pull each time.
-- [ ] Possibly a short README for the team zip.
+- [x] README for running locally (2026-11-10).
 - Note: publishing as a claude.ai artifact was discussed; a static artifact can't run
   Python (and, when the page was RDCT-branded, that branding couldn't be published there).
 
 ## 9. Change log
 
+- **2026-11-10**
+  - Added `README.md`: Python requirements (3.10+, stdlib only), python.org install, the
+    `sudo "/Applications/Python 3.x/Install Certificates.command"` fix for
+    `CERTIFICATE_VERIFY_FAILED`, how to run/stop, CLI use, troubleshooting, layout.
 - **2026-11-05**
   - Started a local git repo and committed the current Python-backed version
     (plus `shelved/` and `claude-context/`). Hosting on AWS (OpenTofu, Lambda) is being
