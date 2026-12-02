@@ -328,6 +328,8 @@ identically.
 ## 9. Change log
 
 - **2026-12-02**
+  - Pushed to GitHub (`origin`). `README.md` is now a short summary + quick start; the
+    full guide moved to `SETUP.md`. Added Windows instructions (untested) to both.
   - **Windows file-replace fix:** `_md_index.replace_file()` wraps `os.replace` and
     retries briefly on `PermissionError` (Windows refuses to replace a file another
     reader has open, e.g. the page polling `progress.json`). Used for progress, metadata
