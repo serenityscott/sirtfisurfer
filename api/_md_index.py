@@ -17,6 +17,7 @@ import re
 import unicodedata
 import importlib
 import sys
+import time
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -148,6 +149,24 @@ def _entity_record(ed):
     }
 
 
+def replace_file(src, dst, attempts=10):
+    """os.replace(src, dst), retrying briefly if Windows says the file is in use.
+
+    On Windows, replacing a file fails with PermissionError while another
+    process or thread has it open, even for a moment (the page polling
+    progress, a lookup reading the index, antivirus, OneDrive). macOS and
+    Linux never hit this, so there the first attempt always succeeds.
+    """
+    for attempt in range(attempts):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(0.05 * (attempt + 1))  # 0.05s, 0.1s, ... about 2.25s in all
+
+
 def _fingerprint():
     st = METADATA_FILE.stat()
     return {"version": INDEX_VERSION, "mtime_ns": st.st_mtime_ns, "size": st.st_size}
@@ -165,7 +184,7 @@ def build_index():
     tmp = INDEX_FILE.with_name(INDEX_FILE.name + ".tmp")
     with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=6) as out:
         json.dump(index, out, separators=(",", ":"))
-    os.replace(tmp, INDEX_FILE)
+    replace_file(tmp, INDEX_FILE)
     return index
 
 

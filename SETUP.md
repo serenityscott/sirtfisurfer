@@ -161,7 +161,6 @@ On Windows, use `py` and backslashes, for example `py api\lookup_name.py chicago
 | `CERTIFICATE_VERIFY_FAILED` / "couldn't verify the site's HTTPS certificate" | Step 2: run `Install Certificates.command` with `sudo`. |
 | `python3: command not found`, or a version below 3.10 | Install Python from python.org (step 1). |
 | Windows: `py` or `python` isn't recognized, or opens the Microsoft Store | Install Python from python.org with **"Add python.exe to PATH"** ticked, then reopen PowerShell (step 1). |
-| Windows: **Pull Metadata** fails partway with `PermissionError` or "Access is denied" | Windows can block replacing a file while it's briefly open (by the page's progress check, antivirus or OneDrive). Click **Pull Metadata** again; it usually succeeds on a retry. |
 | `Address already in use` when starting | Another copy is already running on port 8000. Close it (Ctrl+C in its Terminal window), or find it with `lsof -i :8000` (Windows: `netstat -ano \| findstr :8000`) and stop it. |
 | Searches say there's no metadata yet | Click **Pull Metadata** first. |
 | Page looks out of date after editing files | The server tells the browser not to cache, so a normal refresh should do. If not, use Cmd+Shift+R (Windows: Ctrl+F5). |

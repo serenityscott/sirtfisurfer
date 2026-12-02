@@ -25,7 +25,6 @@ from pathlib import Path
 import argparse
 import gzip
 import json
-import os
 import sys
 import time
 import urllib.request
@@ -86,7 +85,10 @@ class Progress:
         self.info["updated"] = now
         tmp = PROGRESS_FILE.with_name(PROGRESS_FILE.name + ".tmp")
         tmp.write_text(json.dumps(self.info))
-        os.replace(tmp, PROGRESS_FILE)
+        try:
+            mdi.replace_file(tmp, PROGRESS_FILE)
+        except PermissionError:
+            pass  # file still busy (Windows): skip this update; the next one will land
         if self.echo:
             self.echo(self.info)
 
@@ -164,7 +166,7 @@ def pull(url=SOURCE_URL, echo=None):
         progress.update(force=True, phase="error", error=friendly_error(exc))
         raise
 
-    os.replace(tmp_file, METADATA_FILE)  # atomic swap: old copy out, new copy in
+    mdi.replace_file(tmp_file, METADATA_FILE)  # atomic swap: old copy out, new copy in
 
     status = {
         "source": SOURCE_NAME,

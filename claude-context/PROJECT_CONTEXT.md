@@ -327,6 +327,11 @@ identically.
 
 ## 9. Change log
 
+- **2026-12-02**
+  - **Windows file-replace fix:** `_md_index.replace_file()` wraps `os.replace` and
+    retries briefly on `PermissionError` (Windows refuses to replace a file another
+    reader has open, e.g. the page polling `progress.json`). Used for progress, metadata
+    and index swaps; a progress update that still can't land is skipped, not fatal.
 - **2026-11-10**
   - Added `README.md`: Python requirements (3.10+, stdlib only), python.org install, the
     `sudo "/Applications/Python 3.x/Install Certificates.command"` fix for
