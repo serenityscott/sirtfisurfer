@@ -9,8 +9,11 @@ contact email, or entity ID.
 It runs entirely on your own computer: a small Python web server serves the page to your
 browser at `http://localhost:8000`. Nothing is hosted anywhere else.
 
-These instructions are for **macOS**. Other systems should work the same way with any
-Python 3 install, but haven't been tested.
+These instructions cover **macOS** and **Windows**. The app was built and tested on
+macOS; the Windows steps follow the same approach but **haven't been tested yet**. Linux
+should work like macOS with any Python 3 install.
+
+Where commands differ, macOS uses `python3` and Windows uses `py`.
 
 ---
 
@@ -21,7 +24,7 @@ Python 3 install, but haven't been tested.
   `pip install`, no virtual environment and no `requirements.txt`.
 - An internet connection when you pull (download) the metadata, about 24 MB compressed.
 
-### Check whether you already have Python
+### macOS: check whether you already have Python
 
 Open **Terminal** and run:
 
@@ -32,7 +35,7 @@ python3 --version
 If it prints `Python 3.10` or higher, skip to step 2. If it prints an older version,
 or macOS offers to install the "command line developer tools", install Python as below.
 
-### Install Python (recommended: python.org)
+### macOS: install Python (recommended: python.org)
 
 1. Go to <https://www.python.org/downloads/macos/> and download the latest
    **macOS 64-bit universal2 installer** for Python 3.12 or newer.
@@ -40,7 +43,29 @@ or macOS offers to install the "command line developer tools", install Python as
    administrator password.
 3. Close and reopen Terminal, then check again: `python3 --version`.
 
-## 2. Install Python's HTTPS certificates (required for python.org Python)
+### Windows: check for Python and install it
+
+Open **PowerShell** (or Command Prompt) and run:
+
+```powershell
+py --version
+```
+
+If it prints `Python 3.10` or higher, skip to step 3. Otherwise:
+
+1. Go to <https://www.python.org/downloads/windows/> and download the latest
+   **Windows installer (64-bit)** for Python 3.12 or newer.
+2. Run it. On the first screen, tick **"Add python.exe to PATH"**, then click
+   **Install Now**.
+3. Close and reopen PowerShell, then check again: `py --version`.
+
+Avoid the Microsoft Store shortcut: if typing `python` opens the Store, that's a
+placeholder, not a real install. The python.org installer is the tested route.
+
+## 2. Install Python's HTTPS certificates (macOS with python.org Python only)
+
+**Windows users: skip this step.** Python on Windows uses the Windows certificate store
+automatically.
 
 Python from python.org **doesn't use the macOS certificate store**, so out of the box it
 can't verify HTTPS websites. Without this step, **Pull Metadata** fails with an error
@@ -75,11 +100,13 @@ python3 -c "import urllib.request; print(urllib.request.urlopen('https://mdq.inc
 
 ## 3. Run the app
 
-In Terminal, go to the project folder and start the server:
+In Terminal (macOS) or PowerShell (Windows), go to the project folder and start the
+server:
 
 ```sh
 cd path/to/sirtfi-surfer
-python3 sirtfi_surfer.py
+python3 sirtfi_surfer.py      # macOS
+py sirtfi_surfer.py           # Windows
 ```
 
 Your browser opens <http://localhost:8000>. If it doesn't, open that address yourself.
@@ -108,7 +135,7 @@ Click through organizations to entities. Each entity page lists its contacts, wi
   scripts, start it with:
 
   ```sh
-  python3 sirtfi_surfer.py --stay
+  python3 sirtfi_surfer.py --stay      # Windows: py sirtfi_surfer.py --stay
   ```
 
 If you see a red notice in the page saying the server has stopped, start it again with
@@ -125,15 +152,19 @@ python3 api/lookup_name.py security@uchicago.edu      # email search (or @nih.go
 python3 api/lookup_entity.py https://idp.example.edu/idp/shibboleth
 ```
 
+On Windows, use `py` and backslashes, for example `py api\lookup_name.py chicago`.
+
 ## 5. Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | `CERTIFICATE_VERIFY_FAILED` / "couldn't verify the site's HTTPS certificate" | Step 2: run `Install Certificates.command` with `sudo`. |
 | `python3: command not found`, or a version below 3.10 | Install Python from python.org (step 1). |
-| `Address already in use` when starting | Another copy is already running on port 8000. Close it (Ctrl+C in its Terminal window), or find it with `lsof -i :8000` and stop it. |
+| Windows: `py` or `python` isn't recognized, or opens the Microsoft Store | Install Python from python.org with **"Add python.exe to PATH"** ticked, then reopen PowerShell (step 1). |
+| Windows: **Pull Metadata** fails partway with `PermissionError` or "Access is denied" | Windows can block replacing a file while it's briefly open (by the page's progress check, antivirus or OneDrive). Click **Pull Metadata** again; it usually succeeds on a retry. |
+| `Address already in use` when starting | Another copy is already running on port 8000. Close it (Ctrl+C in its Terminal window), or find it with `lsof -i :8000` (Windows: `netstat -ano \| findstr :8000`) and stop it. |
 | Searches say there's no metadata yet | Click **Pull Metadata** first. |
-| Page looks out of date after editing files | The server tells the browser not to cache, so a normal refresh should do. If not, use Cmd+Shift+R. |
+| Page looks out of date after editing files | The server tells the browser not to cache, so a normal refresh should do. If not, use Cmd+Shift+R (Windows: Ctrl+F5). |
 
 ## Project layout
 
