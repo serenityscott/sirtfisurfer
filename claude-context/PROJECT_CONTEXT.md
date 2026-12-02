@@ -103,7 +103,8 @@ and Sirtfi status.
 ```
 sirtfi-surfer/
 ├── Sirtfi Surfer.html        Double-click launcher → forwards to web/index.html
-├── README.md                 Setup and run instructions for a new user (macOS, Python, certificates)
+├── README.md                 Short project summary and quick-start steps
+├── SETUP.md                  Full setup guide for a new user (macOS, Python, certificates, troubleshooting)
 ├── sirtfi_surfer.py          Optional Python server: serves web/; routes /api/<name> → api/<name>.py
 ├── api/                      Python versions (CLI + server routes); each defines handle(request)
 │   ├── pull_metadata.py      Download InCommon aggregate; status; progress (also CLI)
